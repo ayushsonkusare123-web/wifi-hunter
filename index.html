@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07130f"><title>WiFi Hunter V2</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#07130f;--panel:#10231b;--panel2:#0b1913;--line:#24513c;--green:#4cffaa;--text:#eafff3;--muted:#9ab9a8;--amber:#ffd479;--red:#ff8585}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(160deg,#123326 0%,var(--bg) 42%);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,Arial}
+header{padding:22px 18px 16px;border-bottom:1px solid var(--line);position:sticky;top:0;background:#081710ed;backdrop-filter:blur(12px);z-index:3}
+.brand{font-size:11px;letter-spacing:2px;color:var(--green);font-weight:900}.headrow{display:flex;align-items:center;justify-content:space-between}.headrow h1{margin:5px 0;font-size:25px}.pill{font-size:11px;border:1px solid var(--line);padding:5px 9px;border-radius:30px;color:var(--green)}
+main{max-width:780px;margin:auto;padding:15px 14px 95px}.notice{padding:12px;border:1px solid #816323;background:#2a220f;border-radius:13px;color:#ffe7ae;font-size:12px;line-height:1.5;margin-bottom:14px}
+nav{display:flex;gap:7px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}nav button{white-space:nowrap;width:auto;margin:0;padding:9px 12px;background:#11251b;color:var(--muted);border:1px solid var(--line);font-size:12px}nav button.active{background:var(--green);color:#052015}
+.view{display:none}.view.active{display:block}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.tile,.box{background:linear-gradient(145deg,#142d22,#0b1a13);border:1px solid var(--line);border-radius:15px;padding:15px}.tile .ico{font-size:23px}.tile b{display:block;margin:7px 0 3px}.tile small{color:var(--muted);line-height:1.4}
+.box{margin:10px 0}.box h2{font-size:17px;margin:0 0 10px}.muted{color:var(--muted);font-size:12px;line-height:1.55}
+label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#07150e;color:var(--text);font:inherit}textarea{min-height:75px;resize:vertical}
+button{border:0;border-radius:10px;padding:12px;background:var(--green);color:#052015;font-weight:800;width:100%;margin-top:9px;font:inherit;cursor:pointer}
+button.secondary{background:#183629;color:var(--green);border:1px solid var(--line)}button.warn{background:#3a2c12;color:var(--amber);border:1px solid #806329}
+.out{background:#07150e;border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;line-height:1.55;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.row{display:flex;gap:9px}.row>*{flex:1}.meter{height:8px;background:#20392c;border-radius:10px;margin-top:9px;overflow:hidden}.meter span{height:100%;display:block;background:var(--green);width:0}
+li{margin:8px 0;color:#d7eee1;font-size:13px;line-height:1.45}.check{display:flex;align-items:flex-start;gap:9px;padding:8px 0;border-bottom:1px solid #1a392b}.check input{width:auto;margin-top:4px;accent-color:#4cffaa}.check label{margin:0;color:var(--text);font-size:13px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:22px}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.headrow h1{font-size:22px}}
+</style></head>
+<body>
+<header><div class="headrow"><div><div class="brand">AUTHORIZED NETWORK SECURITY</div><h1>🛡️ WiFi Hunter</h1></div><span class="pill">VERSION 2.0</span></div><div class="muted">Mobile Security Audit Toolkit · Offline-first</div></header>
+<main>
+<div class="notice"><b>सुरक्षित उपयोग:</b> यह ऐप Wi-Fi पासवर्ड crack नहीं करता, आसपास के नेटवर्क पर guesses नहीं भेजता और किसी नेटवर्क में प्रवेश नहीं करता। Scanner बटन Android की Wi-Fi settings खोलेगा; Android/ब्राउज़र की अनुमति के बिना वेबसाइट आसपास के SSID/password नहीं पढ़ सकती।</div>
+<nav>
+<button class="active" data-tab="home">होम</button><button data-tab="network">नेटवर्क</button><button data-tab="password">पासवर्ड ऑडिट</button><button data-tab="lab">लैब सिम्युलेटर</button><button data-tab="router">राउटर ऑडिट</button><button data-tab="report">रिपोर्ट</button>
+</nav>
+<section id="home" class="view active">
+<div class="grid">
+<div class="tile"><span class="ico">📡</span><b>Network Inspector</b><small>Android Wi-Fi सेटिंग्स और नेटवर्क विवरण</small></div>
+<div class="tile"><span class="ico">🔐</span><b>Password Audit</b><small>स्थानीय strength और entropy जाँच</small></div>
+<div class="tile"><span class="ico">🧪</span><b>Offline Lab</b><small>काल्पनिक guessing-time simulation</small></div>
+<div class="tile"><span class="ico">🛡️</span><b>Router Checklist</b><small>राउटर hardening की चेकलिस्ट</small></div>
+</div>
+<div class="box"><h2>शुरुआत करें</h2><p class="muted">पहले अपने राउटर/नेटवर्क की जानकारी देखें, फिर पासवर्ड ऑडिट और राउटर चेकलिस्ट पूरी करें। रिपोर्ट टैब में परिणाम तैयार होगा।</p><button onclick="tab('network')">Network Inspector खोलें</button></div>
+<div class="box"><h2>यह ऐप क्या कर सकता है?</h2><ul><li>आपके दिए हुए नेटवर्क विवरण का security review.</li><li>पासवर्ड की स्थानीय मजबूती का अनुमान.</li><li>पूरी तरह offline, काल्पनिक password-space simulation.</li><li>राउटर सुरक्षा के लिए actionable checklist और रिपोर्ट.</li></ul></div>
+</section>
+<section id="network" class="view">
+<div class="box"><h2>📡 Android Network Inspector</h2><p class="muted">नीचे का बटन Android Wi-Fi settings खोलने की कोशिश करेगा। वहाँ से अपने नेटवर्क का नाम और security type देखकर नीचे भरें। ऐप खुद आसपास के नेटवर्क scan नहीं कर सकता।</p><button onclick="openWifi()">Android Wi-Fi Settings खोलें</button>
+<label>नेटवर्क / SSID (वैकल्पिक)</label><input id="ssid" placeholder="उदाहरण: Home-WiFi">
+<div class="row"><div><label>Security Type</label><select id="security"><option value="">चुनें</option><option>WPA3-Personal</option><option>WPA2-Personal (AES)</option><option>WPA/WPA2 mixed</option><option>WEP</option><option>Open / None</option><option>पता नहीं</option></select></div><div><label>Router Admin Password बदला?</label><select id="adminchanged"><option value="">चुनें</option><option>हाँ</option><option>नहीं</option><option>पता नहीं</option></select></div></div>
+<label>अतिरिक्त नोट्स</label><textarea id="networknotes" placeholder="उदाहरण: router model, firmware update date..."></textarea>
+<button onclick="saveNetwork()">नेटवर्क विवरण सेव करें</button><div class="out" id="networkout">अभी कोई विवरण सेव नहीं है।</div></div>
+</section>
+<section id="password" class="view">
+<div class="box"><h2>🔐 Password Strength Audit</h2><p class="muted">अपना असली Wi-Fi password यहाँ डालना जरूरी नहीं—नमूना password भी इस्तेमाल कर सकते हैं। जाँच ब्राउज़र में ही होती है; कुछ भी upload नहीं होता।</p>
+<label>पासवर्ड</label><input id="pw" type="password" autocomplete="off" placeholder="नमूना पासवर्ड लिखें">
+<div class="row"><button onclick="auditPassword()">ऑडिट करें</button><button class="secondary" onclick="togglePw()">दिखाएँ / छिपाएँ</button></div><div class="meter"><span id="pwbar"></span></div><div class="out" id="pwout">परिणाम यहाँ दिखेगा।</div></div>
+</section>
+<section id="lab" class="view">
+<div class="box"><h2>🧪 Offline Guessing Simulator</h2><p class="muted">केवल गणितीय शिक्षा: यह किसी Wi-Fi/router पर attempt नहीं करता। औसत अनुमान समय = कुल संभावित संयोजन ÷ 2 ÷ काल्पनिक guesses/second.</p>
+<label>काल्पनिक password length</label><input id="length" type="number" min="1" max="30" value="12">
+<label>Character set</label><select id="charset"><option value="10">केवल अंक (10)</option><option value="26">छोटे अक्षर (26)</option><option value="36">छोटे अक्षर + अंक (36)</option><option value="62" selected>बड़े/छोटे अक्षर + अंक (62)</option><option value="94">अक्षर + अंक + symbols (94)</option></select>
+<label>काल्पनिक rate</label><select id="speed"><option value="100">100 guesses/sec</option><option value="1000" selected>1,000 guesses/sec</option><option value="100000">100,000 guesses/sec</option></select>
+<button onclick="runSim()">Simulation चलाएँ</button><div class="out" id="simout">Demo result यहाँ आएगा।</div></div>
+</section>
+<section id="router" class="view">
+<div class="box"><h2>🛡️ Router Security Audit</h2><p class="muted">अपने router admin page या manufacturer app में ये settings जाँचें।</p>
+<div id="checks">
+<div class="check"><input type="checkbox" id="c1"><label for="c1">WPA3-Personal या WPA2-AES enabled है (WEP/Open नहीं)।</label></div>
+<div class="check"><input type="checkbox" id="c2"><label for="c2">Wi-Fi password लंबा और unique है (कम से कम 12–16 characters)।</label></div>
+<div class="check"><input type="checkbox" id="c3"><label for="c3">Router admin password default से बदला गया है।</label></div>
+<div class="check"><input type="checkbox" id="c4"><label for="c4">Router firmware updated है।</label></div>
+<div class="check"><input type="checkbox" id="c5"><label for="c5">WPS बंद है, यदि इसकी जरूरत नहीं है।</label></div>
+<div class="check"><input type="checkbox" id="c6"><label for="c6">Guest network अलग रखा गया है।</label></div>
+<div class="check"><input type="checkbox" id="c7"><label for="c7">Connected devices की सूची review की गई है।</label></div>
+</div><button onclick="auditRouter()">Checklist का स्कोर निकालें</button><div class="out" id="routerout">अभी checklist पूरी नहीं हुई।</div></div>
+</section>
+<section id="report" class="view">
+<div class="box"><h2>📊 Security Report</h2><p class="muted">यह रिपोर्ट इसी डिवाइस पर तैयार होगी। कोई network scan या password attack नहीं किया जाता।</p><button onclick="makeReport()">रिपोर्ट तैयार करें</button><button class="secondary" onclick="downloadReport()">रिपोर्ट TXT डाउनलोड करें</button><div class="out" id="reportout">रिपोर्ट तैयार करने के लिए बटन दबाएँ।</div></div>
+</section>
+<footer>WiFi Hunter V2 · Local-only educational security toolkit</footer>
+</main>
+<script>
+const state={network:null,password:null,router:null,report:''};
+function tab(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>tab(b.dataset.tab)));
+function openWifi(){location.href='intent:#Intent;action=android.settings.WIFI_SETTINGS;end';setTimeout(()=>alert('यदि Wi-Fi Settings नहीं खुलती, Android Settings → Wi-Fi खोलें।'),500)}
+function saveNetwork(){state.network={ssid:document.getElementById('ssid').value||'नहीं दिया',security:document.getElementById('security').value||'पता नहीं',admin:document.getElementById('adminchanged').value||'पता नहीं',notes:document.getElementById('networknotes').value};document.getElementById('networkout').textContent='विवरण सेव हुए।\\nSSID: '+state.network.ssid+'\\nSecurity: '+state.network.security+'\\nAdmin password changed: '+state.network.admin;localStorage.setItem('wh2network',JSON.stringify(state.network))}
+function togglePw(){let x=document.getElementById('pw');x.type=x.type==='password'?'text':'password'}
+function auditPassword(){let p=document.getElementById('pw').value;if(!p){document.getElementById('pwout').textContent='पहले नमूना पासवर्ड दर्ज करें।';return}
+let pool=0;if(/[a-z]/.test(p))pool+=26;if(/[A-Z]/.test(p))pool+=26;if(/[0-9]/.test(p))pool+=10;if(/[^A-Za-z0-9]/.test(p))pool+=32;
+let entropy=p.length*Math.log2(Math.max(pool,1)),score=Math.min(100,entropy);let level=entropy<28?'कमज़ोर':entropy<50?'मध्यम':entropy<75?'अच्छा':'मज़बूत';
+let tips=[];if(p.length<12)tips.push('लंबाई 12–16+ रखें');if(pool<60)tips.push('अक्षर, अंक और symbols का मिश्रण रखें');if(/(.)\\1{2,}/.test(p))tips.push('लगातार दोहराव हटाएँ');if(/password|qwerty|123456|admin/i.test(p))tips.push('आम शब्द/क्रम से बचें');
+state.password={length:p.length,entropy:entropy.toFixed(1),level,tips};document.getElementById('pwbar').style.width=score+'%';document.getElementById('pwout').textContent=`Strength: ${level}\\nApprox. entropy: ${entropy.toFixed(1)} bits\\nLength: ${p.length}\\n${tips.length?'सुझाव: '+tips.join('; '):'अच्छा संकेत। unique password रखें।'}`}
+function runSim(){let n=Math.max(1,Math.min(30,Number(document.getElementById('length').value)||1)),pool=Number(document.getElementById('charset').value),rate=Number(document.getElementById('speed').value);let combos=Math.pow(pool,n),secs=combos/(2*rate);function fmt(s){if(!Number.isFinite(s)||s>3.15e16)return 'बहुत अधिक / व्यावहारिक रूप से अत्यंत लंबा';for(let [name,v] of [['वर्ष',31557600],['दिन',86400],['घंटे',3600],['मिनट',60],['सेकंड',1]])if(s>=v)return (s/v).toLocaleString('hi-IN',{maximumFractionDigits:2})+' '+name;return '< 1 सेकंड'}
+document.getElementById('simout').textContent=`संयोजन: ${combos.toExponential(3)}\\nऔसत काल्पनिक समय: ${fmt(secs)}\\nयह केवल offline गणितीय simulation है; वास्तविक नेटवर्क पर कोई प्रयास नहीं हुआ।`}
+function auditRouter(){let ids=['c1','c2','c3','c4','c5','c6','c7'],done=ids.filter(x=>document.getElementById(x).checked).length;state.router={done,total:ids.length,score:Math.round(done/ids.length*100)};document.getElementById('routerout').textContent=`Checklist score: ${state.router.score}% (${done}/${ids.length})\\n${done===7?'बहुत अच्छा—समय-समय पर फिर जाँचें।': 'बाकी बिंदुओं को router settings में जाँचकर पूरा करें।'}`}
+function makeReport(){let n=state.network||{ssid:'नहीं दिया',security:'पता नहीं',admin:'पता नहीं',notes:''},p=state.password||{level:'जाँच नहीं हुई',entropy:'—',length:'—',tips:['Password audit चलाएँ']},r=state.router||{done:0,total:7,score:0};state.report=`WIFI HUNTER V2 — SECURITY REPORT\\nGenerated: ${new Date().toLocaleString()}\\n\\nNETWORK\\nSSID: ${n.ssid}\\nSecurity: ${n.security}\\nAdmin password changed: ${n.admin}\\nNotes: ${n.notes||'—'}\\n\\nPASSWORD AUDIT\\nStrength: ${p.level}\\nApprox entropy: ${p.entropy}\\nLength: ${p.length}\\nRecommendations: ${(p.tips||[]).join('; ')||'—'}\\n\\nROUTER CHECKLIST\\nScore: ${r.score}% (${r.done}/${r.total})\\n\\nLIMITATIONS\\nThis app does not crack Wi-Fi passwords, scan nearby networks directly, or send password guesses. Results depend on user-entered information.`;
+document.getElementById('reportout').textContent=state.report}
+function downloadReport(){if(!state.report)makeReport();let a=document.createElement('a'),u=URL.createObjectURL(new Blob([state.report],{type:'text/plain'}));a.href=u;a.download='WiFi-Hunter-Security-Report.txt';a.click();URL.revokeObjectURL(u)}
+try{let saved=JSON.parse(localStorage.getItem('wh2network')||'null');if(saved){state.network=saved;document.getElementById('ssid').value=saved.ssid==='नहीं दिया'?'':saved.ssid;document.getElementById('security').value=saved.security;document.getElementById('adminchanged').value=saved.admin;document.getElementById('networknotes').value=saved.notes||''}}catch(e){}
+if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script></body></html>
